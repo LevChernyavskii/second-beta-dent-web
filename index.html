@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Стоматологическая Клиника | Премиум Макет v2</title>
+    <style>
+        /* --- ПЕРЕМЕННЫЕ И СТИЛИ --- */
+        :root {
+            --bg-main: #ffffff;
+            --bg-light: #f1f5f9; /* Новый более контрастный светло-серый цвет */
+            --bg-card: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --blue-accent: #636363;
+            --blue-hover: #0369a1;
+            --blue-light: #e0f2fe;
+            --whatsapp-color: #25d366;
+            --whatsapp-hover: #20ba5a;
+            --border-color: #cbd5e1;
+            --radius-lg: 16px;
+            --radius-sm: 8px;
+            --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.03);
+            --shadow-md: 0 12px 24px rgba(15, 23, 42, 0.06);
+            --shadow-hover: 0 20px 35px rgba(2, 132, 199, 0.12);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            scroll-behavior: smooth; /* Плавный скролл для всего сайта */
+        }
+
+        body {
+            background-color: #e2e8f0; /* Внешний фон для акцента на мобильном макете */
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        .phone-wrapper {
+            width: 100%;
+            max-width: 480px;
+            margin: 0 auto;
+            background-color: var(--bg-main);
+            min-height: 100vh;
+            box-shadow: 0 0 40px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            width: 100%;
+            padding: 0 24px;
+        }
+
+        section {
+            padding: 48px 0;
+        }
+
+        /* Чередование фонов для избавления от "слишком белого" эффекта */
+        .bg-gray-section {
+            background-color: var(--bg-light);
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 28px;
+            text-align: center;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 45px;
+            height: 4px;
+            background-color: var(--blue-accent);
+            margin: 8px auto 0;
+            border-radius: 10px;
+        }
+
+        /* --- КНОПКИ --- */
+        .btn-blue {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            background-color: var(--blue-accent);
+            color: white;
+            text-align: center;
+            padding: 16px 24px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.15);
+            transition: var(--transition);
+        }
+
+        .btn-blue:hover, .btn-blue:focus {
+            background-color: var(--blue-hover);
+            box-shadow: 0 6px 20px rgba(2, 132, 199, 0.3);
+            transform: translateY(-2px);
+            outline: none;
+        }
+
+        .btn-whatsapp {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            background-color: var(--whatsapp-color);
+            color: white;
+            padding: 16px 24px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.15);
+            transition: var(--transition);
+        }
+
+        .btn-whatsapp:hover, .btn-whatsapp:focus {
+            background-color: var(--whatsapp-hover);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.3);
+            transform: translateY(-2px);
+            outline: none;
+        }
+
+        .btn-whatsapp svg {
+            fill: currentColor;
+            width: 22px;
+            height: 22px;
+        }
+
+        /* --- ЗАГЛУШКА ДЛЯ АВАТАРОВ --- */
+        .placeholder-avatar {
+            width: 90px;
+            height: 90px;
+            background-color: var(--bg-main);
+            border: 1px solid var(--border-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 12px;
+            color: var(--text-muted);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* --- ХЕДЕР И НАВИГАЦИЯ --- */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px;
+        }
+
+        .logo-placeholder {
+            padding: 8px 14px;
+            background-color: var(--blue-light);
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--blue-accent);
+            letter-spacing: 0.5px;
+        }
+
+        /* Исправленная центрированная круглая кнопка WhatsApp */
+        .header-wa-icon {
+            background-color: var(--whatsapp-color);
+            color: white;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.2);
+            transition: var(--transition);
+        }
+
+        .header-wa-icon:hover {
+            transform: scale(1.05);
+            background-color: var(--whatsapp-hover);
+        }
+
+        .header-wa-icon svg {
+            fill: white;
+            width: 22px;
+            height: 22px;
+            display: block;
+        }
+
+        /* Новая навигационная линия */
+        .nav-bar {
+            display: flex;
+            gap: 16px;
+            overflow-x: auto; /* Скролл ссылок, если не влезают в экран */
+            padding-bottom: 12px;
+            scrollbar-width: none; /* Прячем полосу скролла для Firefox */
+        }
+
+        .nav-bar::-webkit-scrollbar {
+            display: none; /* Прячем полосу скролла для Chrome/Safari */
+        }
+
+        .nav-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: var(--transition);
+            padding: 4px 0;
+        }
+
+        .nav-link:hover, .nav-link:focus {
+            color: var(--blue-accent);
+            outline: none;
+        }
+
+        /* --- HERO --- */
+        .hero {
+            text-align: center;
+            padding: 54px 0 44px;
+        }
+
+        .hero h1 {
+            font-size: 32px;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+        }
+
+        .hero p {
+            font-size: 15px;
+            color: var(--text-muted);
+            margin-bottom: 28px;
+        }
+
+        /* --- УСЛУГИ (БЕЗ ИКОНОК) --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .service-card {
+            background-color: var(--bg-card);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            border-radius: var(--radius-lg);
+            padding: 24px 16px; /* Чуть увеличили внутренний отступ сверху */
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+            border-color: rgba(2, 132, 199, 0.3);
+        }
+
+        .service-card h3 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            transition: var(--transition);
+        }
+
+        .service-card:hover h3 {
+            color: var(--blue-accent);
+        }
+
+        .service-card p {
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        /* --- ПОЧЕМУ МЫ --- */
+        .benefits-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .benefit-item {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            background-color: var(--bg-card);
+            padding: 20px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            transition: var(--transition);
+        }
+
+        .benefit-item:hover {
+            box-shadow: var(--shadow-md);
+            transform: scale(1.02);
+        }
+
+        .benefit-item .icon {
+            font-size: 26px;
+            background: var(--blue-light);
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-lg);
+            flex-shrink: 0;
+        }
+
+        .benefit-item h4 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .benefit-item p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* --- ВРАЧИ --- */
+        .doctors-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .doctor-card {
+            text-align: center;
+            padding: 24px 20px;
+            background-color: var(--bg-card);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(226, 232, 240, 0.6);
+            transition: var(--transition);
+        }
+
+        .doctor-card:hover {
+            border-color: var(--border-color);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .doctor-card h4 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .doctor-card .specialty {
+            font-size: 13px;
+            color: var(--blue-accent);
+            font-weight: 600;
+        }
+
+        /* --- ОТЗЫВЫ --- */
+        .testimonial-card {
+            background-color: var(--bg-card);
+            padding: 28px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            position: relative;
+            border-left: 4px solid var(--blue-accent);
+        }
+
+        .testimonial-card p {
+            font-style: italic;
+            font-size: 14px;
+            color: #334155;
+            margin-bottom: 14px;
+        }
+
+        .testimonial-card .author {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-main);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* --- ЦЕНЫ --- */
+        .price-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            background-color: var(--bg-card);
+            padding: 24px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(226, 232, 240, 0.6);
+        }
+
+        .price-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 14px;
+            border-bottom: 1px dashed #cbd5e1;
+        }
+
+        .price-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .price-name {
+            font-size: 14px;
+            font-weight: 600;
+            padding-right: 15px;
+        }
+
+        .price-cost {
+            font-weight: 800;
+            color: var(--blue-accent);
+            white-space: nowrap;
+            background-color: var(--bg-light);
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
+        }
+
+        /* --- СЕКЦИЯ С КНОПКОЙ WHATSAPP --- */
+        .whatsapp-section {
+            background-color: var(--bg-card);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            text-align: center;
+            border-radius: var(--radius-lg);
+            padding: 36px 24px;
+            box-shadow: var(--shadow-md);
+            margin: 10px 0 30px;
+        }
+
+        .whatsapp-section h3 {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .whatsapp-section p {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+
+        /* --- ПОДВАЛ --- */
+        footer {
+            background-color: #222222;
+            color: #94a3b8;
+            padding: 40px 0;
+            text-align: center;
+            font-size: 14px;
+            border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+        }
+
+        footer strong {
+            color: white;
+        }
+
+        footer p {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="phone-wrapper">
+
+    <!-- ХЕДЕР -->
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <div class="logo-placeholder">[ ЛОГОТИП ]</div>
+                <!-- Кнопка со строго центрированной иконкой без букв WA -->
+                <a href="#" target="_blank" class="header-wa-icon" title="Написать в WhatsApp">
+                    <svg width="167px" height="167px" viewBox="0 0 24.00 24.00" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="#fff" stroke-width="0.528" transform="matrix(1, 0, 0, 1, 0, 0)rotate(0)"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round" stroke="#CCCCCC" stroke-width="0.048"></g><g id="SVGRepo_iconCarrier"> <path d="M17.6 6.31999C16.8669 5.58141 15.9943 4.99596 15.033 4.59767C14.0716 4.19938 13.0406 3.99622 12 3.99999C10.6089 4.00135 9.24248 4.36819 8.03771 5.06377C6.83294 5.75935 5.83208 6.75926 5.13534 7.96335C4.4386 9.16745 4.07046 10.5335 4.06776 11.9246C4.06507 13.3158 4.42793 14.6832 5.12 15.89L4 20L8.2 18.9C9.35975 19.5452 10.6629 19.8891 11.99 19.9C14.0997 19.9001 16.124 19.0668 17.6222 17.5816C19.1205 16.0965 19.9715 14.0796 19.99 11.97C19.983 10.9173 19.7682 9.87634 19.3581 8.9068C18.948 7.93725 18.3505 7.05819 17.6 6.31999ZM12 18.53C10.8177 18.5308 9.65701 18.213 8.64 17.61L8.4 17.46L5.91 18.12L6.57 15.69L6.41 15.44C5.55925 14.0667 5.24174 12.429 5.51762 10.8372C5.7935 9.24545 6.64361 7.81015 7.9069 6.80322C9.1702 5.79628 10.7589 5.28765 12.3721 5.37368C13.9853 5.4597 15.511 6.13441 16.66 7.26999C17.916 8.49818 18.635 10.1735 18.66 11.93C18.6442 13.6859 17.9355 15.3645 16.6882 16.6006C15.441 17.8366 13.756 18.5301 12 18.53ZM15.61 13.59C15.41 13.49 14.44 13.01 14.26 12.95C14.08 12.89 13.94 12.85 13.81 13.05C13.6144 13.3181 13.404 13.5751 13.18 13.82C13.07 13.96 12.95 13.97 12.75 13.82C11.6097 13.3694 10.6597 12.5394 10.06 11.47C9.85 11.12 10.26 11.14 10.64 10.39C10.6681 10.3359 10.6827 10.2759 10.6827 10.215C10.6827 10.1541 10.6681 10.0941 10.64 10.04C10.64 9.93999 10.19 8.95999 10.03 8.56999C9.87 8.17999 9.71 8.23999 9.58 8.22999H9.19C9.08895 8.23154 8.9894 8.25465 8.898 8.29776C8.8066 8.34087 8.72546 8.403 8.66 8.47999C8.43562 8.69817 8.26061 8.96191 8.14676 9.25343C8.03291 9.54495 7.98287 9.85749 8 10.17C8.0627 10.9181 8.34443 11.6311 8.81 12.22C9.6622 13.4958 10.8301 14.5293 12.2 15.22C12.9185 15.6394 13.7535 15.8148 14.58 15.72C14.8552 15.6654 15.1159 15.5535 15.345 15.3915C15.5742 15.2296 15.7667 15.0212 15.91 14.78C16.0428 14.4856 16.0846 14.1583 16.03 13.84C15.94 13.74 15.81 13.69 15.61 13.59Z" fill="#ffffff"></path> </g></svg>
+                </a>
+            </div>
+            <!-- Новая плавная линия навигации -->
+            <nav class="nav-bar">
+                <a href="#services" class="nav-link">Услуги</a>
+                <a href="#why-us" class="nav-link">Почему мы</a>
+                <a href="#doctors" class="nav-link">Наши врачи</a>
+                <a href="#testimonials" class="nav-link">Отзывы</a>
+                <a href="#prices" class="nav-link">Цены</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ГЛАВНЫЙ ЭКРАН -->
+    <section class="hero">
+        <div class="container">
+            <h1>Улыбка вашей мечты без боли</h1>
+            <p>Современная стоматология с гарантией на работу. Запишитесь на бесплатную консультацию уже сегодня.</p>
+            <a href="#contact" class="btn-blue">Узнать подробнее</a>
+        </div>
+    </section>
+
+    <!-- СЕТКА УСЛУГ (БЕЗ ИКОНОК) -->
+    <section id="services" class="bg-gray-section">
+        <div class="container">
+            <h2 class="section-title">Наши услуги</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Лечение</h3>
+                    <p>Лечение кариеса и каналов любой сложности</p>
+                </div>
+                <div class="service-card">
+                    <h3>Имплантация</h3>
+                    <p>Восстановление зубов за 1 день</p>
+                </div>
+                <div class="service-card">
+                    <h3>Протезирование</h3>
+                    <p>Установка качественных коронок и виниров</p>
+                </div>
+                <div class="service-card">
+                    <h3>Гигиена</h3>
+                    <p>Профессиональная чистка и отбеливание</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПОЧЕМУ МЫ -->
+    <section id="why-us">
+        <div class="container">
+            <h2 class="section-title">Почему мы?</h2>
+            <div class="benefits-list">
+                <div class="benefit-item">
+                    <div class="icon">🛡️</div>
+                    <div>
+                        <h4>Абсолютная безопасность</h4>
+                        <p>100% стерильность инструментов по стандартам АНТИ-СПИД/АНТИ-ГЕПАТИТ.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="icon">⏱️</div>
+                    <div>
+                        <h4>Лечение без боли</h4>
+                        <p>Используем передовую локальную анестезию. Вы ничего не почувствуете.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="icon">💎</div>
+                    <div>
+                        <h4>Премиум материалы</h4>
+                        <p>Работаем только с сертифицированными композитами из Германии и США.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- НАШИ ВРАЧИ -->
+    <section id="doctors" class="bg-gray-section">
+        <div class="container">
+            <h2 class="section-title">Наши врачи</h2>
+            <div class="doctors-list">
+                <div class="doctor-card">
+                    <div class="placeholder-avatar">[ ФОТО ]</div>
+                    <h4>Иванов Иван Иванович</h4>
+                    <div class="specialty">Главный врач, стоматолог-хирург</div>
+                </div>
+                <div class="doctor-card">
+                    <div class="placeholder-avatar">[ ФОТО ]</div>
+                    <h4>Петрова Анна Сергеевна</h4>
+                    <div class="specialty">Терапевт, специалист по эстетической реставрации</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ОТЗЫВЫ -->
+    <section id="testimonials">
+        <div class="container">
+            <h2 class="section-title">Отзывы пациентов</h2>
+            <div class="testimonial-card">
+                <p>«Очень боялся ставить имплант, но в этой клинике всё прошло идеально. Настоящие профессионалы, боли не почувствовал вообще!»</p>
+                <div class="author">— Сергей В., г. Бишкек</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ЦЕНЫ -->
+    <section id="prices" class="bg-gray-section">
+        <div class="container">
+            <h2 class="section-title">Цены на услуги</h2>
+            <div class="price-list">
+                <div class="price-item">
+                    <span class="price-name">Консультация врача-стоматолога</span>
+                    <span class="price-cost">Бесплатно</span>
+                </div>
+                <div class="price-item">
+                    <span class="price-name">Лечение кариеса (комплексное)</span>
+                    <span class="price-cost">от 3 500 ₽</span>
+                </div>
+                <div class="price-item">
+                    <span class="price-name">Профессиональная чистка зубов</span>
+                    <span class="price-cost">4 000 ₽</span>
+                </div>
+                <div class="price-item">
+                    <span class="price-name">Установка импланта (под ключ)</span>
+                    <span class="price-cost">от 25 000 ₽</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- РАЗДЕЛ С КНОПКОЙ WHATSAPP -->
+    <section id="contact" class="container">
+        <div class="whatsapp-section">
+            <h3>Остались вопросы?</h3>
+            <p>Напишите нам напрямую в WhatsApp. Наш администратор ответит вам в течение 2-х минут и подберет удобное время.</p>
+            <a href="#" target="_blank" class="btn-whatsapp">
+                <svg width="167px" height="167px" viewBox="0 0 24.00 24.00" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="#fff" stroke-width="0.528" transform="matrix(1, 0, 0, 1, 0, 0)rotate(0)"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round" stroke="#CCCCCC" stroke-width="0.048"></g><g id="SVGRepo_iconCarrier"> <path d="M17.6 6.31999C16.8669 5.58141 15.9943 4.99596 15.033 4.59767C14.0716 4.19938 13.0406 3.99622 12 3.99999C10.6089 4.00135 9.24248 4.36819 8.03771 5.06377C6.83294 5.75935 5.83208 6.75926 5.13534 7.96335C4.4386 9.16745 4.07046 10.5335 4.06776 11.9246C4.06507 13.3158 4.42793 14.6832 5.12 15.89L4 20L8.2 18.9C9.35975 19.5452 10.6629 19.8891 11.99 19.9C14.0997 19.9001 16.124 19.0668 17.6222 17.5816C19.1205 16.0965 19.9715 14.0796 19.99 11.97C19.983 10.9173 19.7682 9.87634 19.3581 8.9068C18.948 7.93725 18.3505 7.05819 17.6 6.31999ZM12 18.53C10.8177 18.5308 9.65701 18.213 8.64 17.61L8.4 17.46L5.91 18.12L6.57 15.69L6.41 15.44C5.55925 14.0667 5.24174 12.429 5.51762 10.8372C5.7935 9.24545 6.64361 7.81015 7.9069 6.80322C9.1702 5.79628 10.7589 5.28765 12.3721 5.37368C13.9853 5.4597 15.511 6.13441 16.66 7.26999C17.916 8.49818 18.635 10.1735 18.66 11.93C18.6442 13.6859 17.9355 15.3645 16.6882 16.6006C15.441 17.8366 13.756 18.5301 12 18.53ZM15.61 13.59C15.41 13.49 14.44 13.01 14.26 12.95C14.08 12.89 13.94 12.85 13.81 13.05C13.6144 13.3181 13.404 13.5751 13.18 13.82C13.07 13.96 12.95 13.97 12.75 13.82C11.6097 13.3694 10.6597 12.5394 10.06 11.47C9.85 11.12 10.26 11.14 10.64 10.39C10.6681 10.3359 10.6827 10.2759 10.6827 10.215C10.6827 10.1541 10.6681 10.0941 10.64 10.04C10.64 9.93999 10.19 8.95999 10.03 8.56999C9.87 8.17999 9.71 8.23999 9.58 8.22999H9.19C9.08895 8.23154 8.9894 8.25465 8.898 8.29776C8.8066 8.34087 8.72546 8.403 8.66 8.47999C8.43562 8.69817 8.26061 8.96191 8.14676 9.25343C8.03291 9.54495 7.98287 9.85749 8 10.17C8.0627 10.9181 8.34443 11.6311 8.81 12.22C9.6622 13.4958 10.8301 14.5293 12.2 15.22C12.9185 15.6394 13.7535 15.8148 14.58 15.72C14.8552 15.6654 15.1159 15.5535 15.345 15.3915C15.5742 15.2296 15.7667 15.0212 15.91 14.78C16.0428 14.4856 16.0846 14.1583 16.03 13.84C15.94 13.74 15.81 13.69 15.61 13.59Z" fill="#ffffff"></path> </g></svg>
+                Написать в WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <!-- ПОДВАЛ -->
+    <footer>
+        <div class="container">
+            <p><strong>Адрес:</strong> ул. Примерная, дом 10</p>
+            <p><strong>Телефон:</strong> +7 (123) 456-78-90</p>
+            <p>© 2026 Стоматологическая клиника. Все права защищены.</p>
+        </div>
+    </footer>
+
+</div>
+
+</body>
+</html>
